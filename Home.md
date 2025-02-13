@@ -81,7 +81,7 @@ This workshop explores ethical AI considerations, bias analysis in datasets, fut
 
 ## 🏛️ Legacy Content
 
-## 📋 How-To Documentation
+## 📋 Documentation
 
 | 📂Category | 🤖 ChatGPT Prompt | ❓ Problem | ✅ Solution
 |----------|----------|----------|----------|
