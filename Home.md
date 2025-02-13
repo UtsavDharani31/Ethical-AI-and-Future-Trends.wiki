@@ -81,13 +81,5 @@ This workshop explores ethical AI considerations, bias analysis in datasets, fut
 
 ## 🏛️ Legacy Content
 
-## 📋 Documentation
-
-| 📂Category | 🤖 ChatGPT Prompt | ❓ Problem | ✅ Solution
-|----------|----------|----------|----------|
-| 💻 Local Computer  |   |    |   |
-| 🏢 HPC   |    |    |   |
-| 📜 Jupyter   |    |   |   |
-
 This wiki ensures step-by-step documentation for users to follow easily, including setup, troubleshooting, and execution.
 
