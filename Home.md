@@ -277,3 +277,52 @@ In this activity, we will observe how bias in the training data affects the perf
 
 - Accuracy Comparison: We compare the accuracy of the biased and unbiased models using a bar plot. This highlights the performance drop caused by training the model on biased data.
 - Confusion Matrix Comparison: We use heatmaps to visualize the confusion matrices of both models. The confusion matrix gives us insight into the types of misclassifications made by each model, showing how bias in the training data affects the predictions.
+
+# Activity 3: Federated Learning 🔄
+Federated Learning is a machine learning technique that allows models to be trained across decentralized data sources, preserving data privacy. In this activity, we define a PyTorch Federated Learning Client and configure a Federated Learning Server to train a model collaboratively.
+
+## Step 1: Define PyTorch Federated Learning Client 🧑‍💻 
+The client is responsible for training the model on its local data and sending the updated parameters to the federated learning server. It also receives the global model parameters and updates them with its local computations.
+
+  ```sh
+  import flwr as fl
+  import torch
+  import torch.nn as nn
+  import torch.optim as optim
+
+  # Define PyTorch Federated Learning Client
+  class PyTorchFederatedClient(fl.client.NumPyClient):
+    def __init__(self, model, train_data):
+        self.model = model
+        self.train_data = train_data
+        self.optimizer = optim.SGD(self.model.parameters(), lr=0.01)
+        self.criterion = nn.CrossEntropyLoss()
+
+    def get_parameters(self):
+        return [p.detach().numpy() for p in self.model.parameters()]
+
+    def set_parameters(self, parameters):
+        for param, new_param in zip(self.model.parameters(), parameters):
+            param.data = torch.tensor(new_param)
+
+    def fit(self, parameters, config):
+        self.set_parameters(parameters)
+        train_loader = torch.utils.data.DataLoader(self.train_data, batch_size=32, shuffle=True)
+        self.model.train()
+        for epoch in range(1):  # Adjust epochs as needed
+            for data, target in train_loader:
+                self.optimizer.zero_grad()
+                output = self.model(data)
+                loss = self.criterion(output, target)
+                loss.backward()
+                self.optimizer.step()
+        return self.get_parameters(), len(self.train_data), {}
+
+- Explanation:
+  - Client Initialization: The client is initialized with a model and training data. It uses Stochastic Gradient Descent (SGD) as the optimizer and 
+    Cross-Entropy Loss as the loss function.
+  - get_parameters(): This method returns the model's parameters as NumPy arrays.
+  - set_parameters(): This method updates the model's parameters based on the parameters received from the server.
+  - fit(): This method trains the model locally using the provided parameters and returns the updated parameters after training.
+
+## Step 2: Configure and Start Federated Learning Server 🌐  
