@@ -26,7 +26,7 @@ Let's dive in! 🚀
 
 ✅ Implement federated learning on simulated data 🖥️
    
-   - 1️⃣ What is Federated Learning?
+   1. What is Federated Learning?
       - Federated Learning (FL) is a decentralized ML approach where models are trained across multiple devices while keeping data private and localized.
       
       📌 Key Benefits:
@@ -35,11 +35,11 @@ Let's dive in! 🚀
       - Reduces centralized storage costs 💰
       - Enables collaborative learning 🤝
 
-   - 2️⃣ Federated Learning Process
-      1️⃣ Local devices train models on their data.
-      2️⃣ Each device sends model updates (not raw data) to a central server.
-      3️⃣ The server aggregates updates to improve the global model.
-      4️⃣ The process repeats until convergence.
+   2. Federated Learning Process
+      i) Local devices train models on their data.
+      ii) Each device sends model updates (not raw data) to a central server.
+      iii) The server aggregates updates to improve the global model.
+      iv) The process repeats until convergence.
 
 
 
