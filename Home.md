@@ -36,10 +36,17 @@ Let's dive in! 🚀
       - Enables collaborative learning 🤝
 
    2. Federated Learning Process
-      i) Local devices train models on their data.
-      ii) Each device sends model updates (not raw data) to a central server.
-      iii) The server aggregates updates to improve the global model.
-      iv) The process repeats until convergence.
+      - Local devices train models on their data.
+      - Each device sends model updates (not raw data) to a central server.
+      - The server aggregates updates to improve the global model.
+      - The process repeats until convergence.
 
+## Why Learn This? 🤔
+Artificial Intelligence plays a crucial role in decision-making across industries such as finance, healthcare, and recruitment. However, bias in AI models can lead to unfair outcomes, reinforcing discrimination and reducing model reliability. Federated Learning (FL) helps mitigate privacy concerns by decentralizing model training.
+
+By the end of this workshop, you will:
+✅ Identify and analyze bias in datasets 🔍
+✅ Visualize the effects of bias on model performance 📊
+✅ Implement federated learning on simulated data 🖥️
 
 
