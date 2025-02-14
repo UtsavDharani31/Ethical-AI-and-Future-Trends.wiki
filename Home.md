@@ -141,7 +141,7 @@ Artificial Intelligence plays a crucial role in decision-making across industrie
 - The code above defines a simple fully connected neural network model (MNISTModel) and trains it for 5 epochs using Stochastic Gradient Descent (SGD).
 
 ## Step 3: Introduce Bias by Removing Digit '1' ⚖️ 
--In this step, we introduce bias into the model by removing all samples where the label is '1'. This simulates a biased scenario where the model is not trained on one particular class.
+- In this step, we introduce bias into the model by removing all samples where the label is '1'. This simulates a biased scenario where the model is not trained on one particular class.
    ```sh
    # Remove all samples where label is '1'
    biased_dataset = [sample for sample in train_dataset if sample[1] != 1]
