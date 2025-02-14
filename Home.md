@@ -14,12 +14,12 @@ Let's dive in! 🚀
         - Algorithmic Bias – The model favors certain groups due to training patterns.
 
 ✅ Visualize the effects of bias on model performance 📊
-   - 1️⃣ Why Visualize Bias?
+   1. Why Visualize Bias?
       - Helps interpret fairness issues in AI models.
       - Unveils how bias impacts prediction accuracy for different groups.
       - Supports decision-making for bias mitigation strategies.
    
-   - 2️⃣ Visualization Techniques
+   2. Visualization Techniques
       📌 Confusion Matrix by Demographics – Shows misclassification rates for different groups.
       📌 ROC Curves for Each Group – Highlights performance differences.
       📌 Distribution of Predictions – Compares model output across demographics.
