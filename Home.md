@@ -224,55 +224,6 @@ for epoch in range(5):
         loss = criterion(outputs, labels)
         loss.backward()
         optimizer.step()
+
 - In this step, we initialize the biased_model and optimize it using the biased_train_loader, which contains data excluding the digit '1'. We then train the model for 5 epochs using Stochastic Gradient Descent (SGD) as the optimizer.
 
-## Step 2: Evaluate the Biased Model 🧐  
-- Next, we evaluate the performance of the biased model. We calculate fairness metrics (Demographic Parity and Equal Opportunity) and compare them with the unbiased model.
-
-```sh
-# Evaluate the biased model
-y_true_biased, y_pred_biased = [], []
-with torch.no_grad():
-    for images, labels in test_loader:
-        outputs = biased_model(images)
-        _, predicted = torch.max(outputs, 1)
-        y_true_biased.extend(labels.numpy())
-        y_pred_biased.extend(predicted.numpy())
-
-dp_biased = demographic_parity(y_true_biased, y_pred_biased)
-eo_biased = equal_opportunity(y_true_biased, y_pred_biased)
-
-print("Demographic Parity (Biased):", dp_biased)
-print("Equal Opportunity (Biased):", eo_biased)
-
-- In this step, we calculate the Demographic Parity and Equal Opportunity metrics for the biased model and print them for comparison with the unbiased model.
-
-## Step 3: Plot Performance Drop Due to Bias🔻  
-- Finally, we visualize the impact of bias on model performance. We plot the accuracy of the unbiased and biased models and visualize the confusion matrices for both models.
-
-```sh
-import matplotlib.pyplot as plt
-import seaborn as sns
-from sklearn.metrics import confusion_matrix
-
-# Compute accuracy
-accuracy_unbiased = accuracy_score(y_true, y_pred)
-accuracy_biased = accuracy_score(y_true_biased, y_pred_biased)
-
-# Plot accuracy drop
-plt.figure(figsize=(8,5))
-plt.bar(['Unbiased Model', 'Biased Model'], [accuracy_unbiased, accuracy_biased], color=['blue', 'red'])
-plt.ylabel("Accuracy")
-plt.title("Effect of Bias on Model Performance")
-plt.show()
-
-# Plot confusion matrices
-fig, ax = plt.subplots(1, 2, figsize=(14, 5))
-sns.heatmap(confusion_matrix(y_true, y_pred), annot=True, fmt='d', cmap='Blues', ax=ax[0])
-ax[0].set_title("Unbiased Model")
-sns.heatmap(confusion_matrix(y_true_biased, y_pred_biased), annot=True, fmt='d', cmap='Reds', ax=ax[1])
-ax[1].set_title("Biased Model")
-plt.show()
-
-- Accuracy Comparison: We compare the accuracy of the biased and unbiased models using a bar plot. This highlights the performance drop caused by training the model on biased data.
-- Confusion Matrix Comparison: We use heatmaps to visualize the confusion matrices of both models. The confusion matrix gives us insight into the types of misclassifications made by each model, showing how bias in the training data affects the predictions.
