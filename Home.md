@@ -1,4 +1,4 @@
-# 🧠 Ethical AI and Future Trends Workshop
+# 🧠 Ethical AI and Future Trends: Part 1 [💻 Local Computer]
 
 ## 🚀 Introduction
 Welcome to the Ethical AI & Future Trends Lab! 🎉 This hands-on guide will introduce you to bias analysis in datasets, ethical considerations in AI, and cutting-edge techniques like federated learning.
@@ -335,3 +335,30 @@ Federated Learning is a machine learning technique that allows models to be trai
 - Explanation:
   - Server Configuration: The server is set to run for 5 rounds of federated learning, and it is hosted at localhost:8080.
   - Federated Learning Process: The server will collect model updates from clients, aggregate them, and send the global model back to the clients for further training.
+
+# What You've Accomplished So Far 🏁
+## Set up and configured the environment:
+- We have set up the necessary tools for developing and running high-performance models and computations. In Part 1, we primarily focused on running our models and experiments on a local computer.
+- Docker images were configured for smooth execution across different environments, ensuring that the code runs consistently on local computers as well as in HPC environments.
+
+## Completed key activities:
+- We’ve built models using PyTorch and TensorFlow, and implemented Federated Learning.
+- We have explored bias analysis, fairness metrics, and visualizations to better understand how biases affect model performance.
+- We have started to look into HPC environments and how they can scale our solutions for more computationally demanding tasks.
+
+# What’s Next? 🚀
+
+## Optimizing Models on HPC:
+- Scaling: Learn how to scale the models on High-Performance Computing (HPC) systems, utilizing multiple GPUs or distributed clusters.
+- Parallelism: Implement parallel processing techniques, such as data parallelism and model parallelism, to handle large datasets efficiently.
+
+## Advanced Techniques in Machine Learning:
+- Federated Learning: Continue exploring federated learning, implementing techniques to optimize federated model aggregation and handle non-IID data.
+- Reinforcement Learning: Begin implementing and experimenting with reinforcement learning models to explore decision-making and reward systems in complex environments.
+
+## Visualizing and Monitoring on HPC:
+- Learn how to visualize training metrics, monitor system performance, and optimize resource allocation in the HPC environment.
+- Explore tools like TensorBoard and GPU monitoring tools to track the performance of models on multiple GPUs.
+
+## Collaborative Projects:
+- Collaborate with other researchers or teams working in the domain of AI and HPC, contributing to open-source projects or participating in workshops.
