@@ -149,3 +149,52 @@ Artificial Intelligence plays a crucial role in decision-making across industrie
 
 - The resulting biased_train_loader now only contains data from digits 0, 2-9, removing all images of the digit 1.
 
+## Step 4: Compute Fairness Metrics 📊  
+- After training the unbiased and biased models, we compute two fairness metrics:
+  - Demographic Parity: Measures how evenly the model predicts classes across the dataset.
+  - Equal Opportunity: Measures how evenly the model predicts a target class across different groups.
+
+  ```sh
+  import numpy as np
+  from sklearn.metrics import accuracy_score
+
+  def demographic_parity(y_true, y_pred):
+    unique, counts = np.unique(y_pred, return_counts=True)
+    return dict(zip(unique, counts))
+
+  def equal_opportunity(y_true, y_pred, target_class=1):
+    idx = np.where(np.array(y_true) == target_class)
+    predictions = np.array(y_pred)[idx]
+    unique, counts = np.unique(predictions, return_counts=True)
+    return dict(zip(unique, counts))
+
+- The demographic_parity function calculates how frequently each class was predicted. The equal_opportunity function calculates how many times the target class (1 in this case) was predicted for instances of the target class in the ground truth.
+
+## Step 5: Visualize Fairness Analysis 📉  
+- Finally, we visualize the fairness metrics using Matplotlib. We plot the results of the Demographic Parity and Equal Opportunity analysis as bar charts to understand how the bias affects predictions.
+
+  ```sh
+  import matplotlib.pyplot as plt
+
+  # Fairness analysis visualization
+  fig, ax = plt.subplots(1, 2, figsize=(12, 6))
+
+  # Plot Demographic Parity
+  dp_labels, dp_counts = zip(*dp_unbiased.items())
+  ax[0].bar(dp_labels, dp_counts, color=['blue', 'orange'])
+  ax[0].set_title("Demographic Parity")
+  ax[0].set_ylabel("Count")
+  ax[0].set_xlabel("Predicted Class")
+
+  # Plot Equal Opportunity
+  eo_labels, eo_counts = zip(*eo_unbiased.items())
+  ax[1].bar(eo_labels, eo_counts, color=['blue', 'orange'])
+  ax[1].set_title("Equal Opportunity")
+  ax[1].set_ylabel("Count")
+  ax[1].set_xlabel("Predicted Class")
+
+  plt.tight_layout()
+  plt.show()
+
+- The code above creates side-by-side bar plots for both metrics, showing the distribution of predicted classes. This will help you understand how the model's fairness changes when bias is introduced.
+
