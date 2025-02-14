@@ -76,3 +76,10 @@ Artificial Intelligence plays a crucial role in decision-making across industrie
    - **Step 2: Configure and Start Federated Learning Server** 🌐  
 
  
+# Activity 1: Bias Analysis Using Fairness Metrics (PyTorch & TensorFlow) 🔍
+
+## Step 1: Load and Preprocess MNIST Dataset 🧑‍💻
+We start by loading and preprocessing the MNIST dataset using Torchvision.
+  ```sh
+   # Install required libraries
+   pip install torch torchvision matplotlib scikit-learn
