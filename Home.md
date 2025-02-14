@@ -44,9 +44,16 @@ Let's dive in! 🚀
 ## Why Learn This? 🤔
 Artificial Intelligence plays a crucial role in decision-making across industries such as finance, healthcare, and recruitment. However, bias in AI models can lead to unfair outcomes, reinforcing discrimination and reducing model reliability. Federated Learning (FL) helps mitigate privacy concerns by decentralizing model training.
 
-By the end of this workshop, you will:
+### By the end of this workshop, you will:
 ✅ Identify and analyze bias in datasets 🔍
 ✅ Visualize the effects of bias on model performance 📊
 ✅ Implement federated learning on simulated data 🖥️
 
+## What You’ll Need 🛠️
+✅ Basic knowledge of Python 🐍 (Optional but helpful!)
+✅ A working Jupyter Notebook environment 📒
+✅ Familiarity with machine learning concepts 🤖
+✅ Understanding of bias and fairness in AI ⚖️
+✅ Experience with PyTorch or TensorFlow 🔥
+✅ Curiosity to explore ethical AI challenges! 🌟
 
