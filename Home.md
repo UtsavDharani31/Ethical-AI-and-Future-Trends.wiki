@@ -147,7 +147,5 @@ Artificial Intelligence plays a crucial role in decision-making across industrie
    # Remove all samples where label is '1'
    biased_dataset = [sample for sample in train_dataset if sample[1] != 1]
    biased_train_loader = DataLoader(biased_dataset, batch_size=32, shuffle=True)
-
-
 - The resulting biased_train_loader now only contains data from digits 0, 2-9, removing all images of the digit 1.
 
