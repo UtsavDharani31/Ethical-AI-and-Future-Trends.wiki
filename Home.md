@@ -14,19 +14,19 @@ Let's dive in! 🚀
         - Algorithmic Bias – The model favors certain groups due to training patterns.
 
 ✅ Visualize the effects of bias on model performance 📊
-   1️⃣ Why Visualize Bias?
+   - 1️⃣ Why Visualize Bias?
       - Helps interpret fairness issues in AI models.
       - Unveils how bias impacts prediction accuracy for different groups.
       - Supports decision-making for bias mitigation strategies.
    
-   2️⃣ Visualization Techniques
+   - 2️⃣ Visualization Techniques
       📌 Confusion Matrix by Demographics – Shows misclassification rates for different groups.
       📌 ROC Curves for Each Group – Highlights performance differences.
       📌 Distribution of Predictions – Compares model output across demographics.
 
 ✅ Implement federated learning on simulated data 🖥️
    
-   1️⃣ What is Federated Learning?
+   - 1️⃣ What is Federated Learning?
       - Federated Learning (FL) is a decentralized ML approach where models are trained across multiple devices while keeping data private and localized.
       
       📌 Key Benefits:
@@ -35,7 +35,7 @@ Let's dive in! 🚀
       - Reduces centralized storage costs 💰
       - Enables collaborative learning 🤝
 
-   2️⃣ Federated Learning Process
+   - 2️⃣ Federated Learning Process
       1️⃣ Local devices train models on their data.
       2️⃣ Each device sends model updates (not raw data) to a central server.
       3️⃣ The server aggregates updates to improve the global model.
