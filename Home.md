@@ -282,7 +282,7 @@ In this activity, we will observe how bias in the training data affects the perf
 Federated Learning is a machine learning technique that allows models to be trained across decentralized data sources, preserving data privacy. In this activity, we define a PyTorch Federated Learning Client and configure a Federated Learning Server to train a model collaboratively.
 
 ## Step 1: Define PyTorch Federated Learning Client 🧑‍💻 
-The client is responsible for training the model on its local data and sending the updated parameters to the federated learning server. It also receives the global model parameters and updates them with its local computations.
+- The client is responsible for training the model on its local data and sending the updated parameters to the federated learning server. It also receives the global model parameters and updates them with its local computations.
 
   ```sh
   import flwr as fl
@@ -326,3 +326,12 @@ The client is responsible for training the model on its local data and sending t
   - fit(): This method trains the model locally using the provided parameters and returns the updated parameters after training.
 
 ## Step 2: Configure and Start Federated Learning Server 🌐  
+- The federated learning server coordinates the communication between multiple clients, aggregating their updates and sending back the global model.
+
+  ```sh
+  # Configure and start federated learning server
+  fl.server.start_server(config={"num_rounds": 5}, server_address="localhost:8080")
+
+- Explanation:
+  - Server Configuration: The server is set to run for 5 rounds of federated learning, and it is hosted at localhost:8080.
+  - Federated Learning Process: The server will collect model updates from clients, aggregate them, and send the global model back to the clients for further training.
