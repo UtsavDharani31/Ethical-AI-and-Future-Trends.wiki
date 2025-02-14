@@ -212,12 +212,12 @@ In this activity, we will observe how bias in the training data affects the perf
 ## Step 1: Train a New Model on Biased Data 🏋️‍♂️  
 - First, we train a new model using the biased dataset (which has removed all samples of the digit '1'). The model will be trained similarly to the unbiased model but will be trained on this biased data.
 
-```sh
-# Train a new model using biased dataset
-biased_model = MNISTModel()
-optimizer = optim.SGD(biased_model.parameters(), lr=0.01)
+  ```sh
+  # Train a new model using biased dataset
+  biased_model = MNISTModel()
+  optimizer = optim.SGD(biased_model.parameters(), lr=0.01)
 
-for epoch in range(5):
+  for epoch in range(5):
     for images, labels in biased_train_loader:
         optimizer.zero_grad()
         outputs = biased_model(images)
