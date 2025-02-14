@@ -57,3 +57,22 @@ Artificial Intelligence plays a crucial role in decision-making across industrie
 - ✅ **Experience with PyTorch or TensorFlow** 🔥  
 - ✅ **Curiosity to explore ethical AI challenges!** 🌟  
 
+## 📌 Table of Contents  
+
+1. **Activity 1: Bias Analysis Using Fairness Metrics (PyTorch & TensorFlow)** 🔍  
+   - **Step 1: Load and Preprocess MNIST Dataset** 🧑‍💻   
+   - **Step 2: Define & Train a Model on Unbiased Data** 🧠  
+   - **Step 3: Introduce Bias by Removing Digit '1'** ⚖️  
+   - **Step 4: Compute Fairness Metrics** 📊  
+   - **Step 5: Visualize Fairness Analysis** 📉  
+
+2. **Activity 2: Visualization of Bias Effects on Model Performance** 📉  
+   - **Step 1: Train a New Model on Biased Data** 🏋️‍♂️  
+   - **Step 2: Evaluate the Biased Model** 🧐  
+   - **Step 3: Plot Performance Drop Due to Bias** 🔻  
+
+3. **Activity 3: Federated Learning** 🔄  
+   - **Step 1: Define PyTorch Federated Learning Client** 🧑‍💻  
+   - **Step 2: Configure and Start Federated Learning Server** 🌐  
+
+ 
