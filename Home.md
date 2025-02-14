@@ -6,8 +6,7 @@ Welcome to the Ethical AI & Future Trends Lab! 🎉 This hands-on guide will int
 ### By the end of this section, you will:
 
 ✅ Identify and analyze bias in datasets 🔍
-Bias in AI occurs when models make unfair or skewed predictions due to imbalances in training data. Common types of bias include:
-
+   - Bias in AI occurs when models make unfair or skewed predictions due to imbalances in training data. Common types of bias include:
 Selection Bias – Data isn’t representative of the target population.
 Label Bias – Incorrect or subjective labeling of data.
 Algorithmic Bias – The model favors certain groups due to training patterns.
