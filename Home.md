@@ -86,22 +86,17 @@ Artificial Intelligence plays a crucial role in decision-making across industrie
 
 - In the Python code, we use torchvision.transforms to normalize the MNIST dataset. Then, we split the dataset into training and testing sets:
    ```sh
-   import torch
-   import torchvision.transforms as transforms
-   import torchvision.datasets as datasets
-   from torch.utils.data import DataLoader, random_split
-
-   # Load and normalize MNIST dataset
    transform = transforms.Compose([transforms.ToTensor(), transforms.Normalize((0.5,), (0.5,))])
-   mnist_dataset = datasets.MNIST(root="./data", train=True, transform=transform, download=True)
+mnist_dataset = datasets.MNIST(root="./data", train=True, transform=transform, download=True)
 
-   # Split into training and testing sets
-   train_size = int(0.8 * len(mnist_dataset))
-   test_size = len(mnist_dataset) - train_size
-   train_dataset, test_dataset = random_split(mnist_dataset, [train_size, test_size])
+# Split into training and testing sets
+train_size = int(0.8 * len(mnist_dataset))
+test_size = len(mnist_dataset) - train_size
+train_dataset, test_dataset = random_split(mnist_dataset, [train_size, test_size])
 
-   train_loader = DataLoader(train_dataset, batch_size=32, shuffle=True)
-   test_loader = DataLoader(test_dataset, batch_size=32, shuffle=False)
+train_loader = DataLoader(train_dataset, batch_size=32, shuffle=True)
+test_loader = DataLoader(test_dataset, batch_size=32, shuffle=True)
+
 
 
 - Here, we normalize the pixel values of the images to range between -1 and 1. The dataset is split into 80% training data and 20% test data.
@@ -131,13 +126,26 @@ Artificial Intelligence plays a crucial role in decision-making across industrie
   optimizer = optim.SGD(model.parameters(), lr=0.01)
 
   # Train the model
-  for epoch in range(5):
-    for images, labels in train_loader:
+  # Train the model
+  for epoch in range(1, 6):
+    train_loss = 0.0
+    total_samples = 0
+
+    for batch_idx, (images, labels) in enumerate(train_loader, start=1):
+        num = images.size(0)
+        total_samples += num
+
         optimizer.zero_grad()
         outputs = model(images)
         loss = criterion(outputs, labels)
         loss.backward()
         optimizer.step()
+
+        train_loss += loss.item() * num
+
+    avg_loss = train_loss / total_samples
+    print(f"Epoch {epoch} completed. Average Loss: {avg_loss:.4f}")  # Debugging loss
+
 - The code above defines a simple fully connected neural network model (MNISTModel) and trains it for 5 epochs using Stochastic Gradient Descent (SGD).
 
 ## Step 3: Introduce Bias by Removing Digit '1' ⚖️ 
