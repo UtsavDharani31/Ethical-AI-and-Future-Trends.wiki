@@ -83,3 +83,24 @@ We start by loading and preprocessing the MNIST dataset using Torchvision.
   ```sh
    # Install required libraries
    pip install torch torchvision matplotlib scikit-learn
+In the Python code, we use torchvision.transforms to normalize the MNIST dataset. Then, we split the dataset into training and testing sets:
+   ```sh
+   import torch
+import torchvision.transforms as transforms
+import torchvision.datasets as datasets
+from torch.utils.data import DataLoader, random_split
+
+# Load and normalize MNIST dataset
+transform = transforms.Compose([transforms.ToTensor(), transforms.Normalize((0.5,), (0.5,))])
+mnist_dataset = datasets.MNIST(root="./data", train=True, transform=transform, download=True)
+
+# Split into training and testing sets
+train_size = int(0.8 * len(mnist_dataset))
+test_size = len(mnist_dataset) - train_size
+train_dataset, test_dataset = random_split(mnist_dataset, [train_size, test_size])
+
+train_loader = DataLoader(train_dataset, batch_size=32, shuffle=True)
+test_loader = DataLoader(test_dataset, batch_size=32, shuffle=False)
+
+
+Here, we normalize the pixel values of the images to range between -1 and 1. The dataset is split into 80% training data and 20% test data.
